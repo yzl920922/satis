@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>幸福工厂 · 配方图鉴</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>幸福工厂</strong>
+      <span>配方图鉴</span>
+    </div>
+    <label class="search-wrap">
+      <span class="sr-only">搜索</span>
+      <input id="search" type="search" placeholder="查物料、配方或设备，例如：螺丝、铸造螺丝、2级传送带、钦金" autocomplete="off">
+    </label>
+    <div id="meta-line" class="meta-line"></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="design" class="active">设计产线</button>
+    <button data-tab="codex">图鉴</button>
+    <button data-tab="buildings">设备速度</button>
+    <button data-tab="logistics">物流速度</button>
+    <button data-tab="unlocks">科技解锁</button>
+    <button data-tab="coverage">数据说明</button>
+  </nav>
+
+  <main>
+    <section id="view-design" class="view active"></section>
+    <section id="view-codex" class="view">
+      <aside class="list-pane">
+        <div class="filters" id="item-filters"></div>
+        <div id="item-list" class="item-list"></div>
+      </aside>
+      <article id="detail" class="detail-pane">
+        <p class="empty">从左侧选择物料，或直接搜索。点任意名称可继续查看上下游。</p>
+      </article>
+    </section>
+
+    <section id="view-buildings" class="view"></section>
+    <section id="view-logistics" class="view"></section>
+    <section id="view-unlocks" class="view"></section>
+    <section id="view-coverage" class="view"></section>
+  </main>
+
+  <script src="data/game-data.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/design.js"></script>
+  <script src="js/unlocks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

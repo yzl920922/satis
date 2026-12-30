@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-30T09:28:52.383Z",
+  "targetGameVersion": "1.2.5.3",
+  "extractedGameVersion": "1.2.5.0",
+  "extractedChangelist": 517554,
+  "recipeMultiplier": 1,
+  "counts": {
+    "items": 197,
+    "recipes": 292,
+    "defaultRecipes": 149,
+    "alternateRecipes": 113,
+    "extractRecipes": 13,
+    "buildings": 25,
+    "schematics": 343,
+    "mamTrees": 8,
+    "pending": 11,
+    "conflict": 0
+  },
+  "sources": {
+    "primary": "Albis0/ficsit_planner 公开数据，标注提取自 Satisfactory 1.2.5.0",
+    "crossCheck": [
+      "Factoriolab Satisfactory 1.2",
+      "旧站 JSON 152/291",
+      "SatisfactoryTools data.json",
+      "官方 Wiki"
+    ],
+    "chineseNames": "ficsit_planner names/zh-CN.json，来源于游戏简体中文",
+    "docsOptional": "游戏 CommunityResources/Docs 仅作为后续可选更新源，不是当前前置条件"
+  },
+  "wikiChecks": {
+    "minerTableMatched": true,
+    "beltMk1": true,
+    "beltMk2": true,
+    "beltMk3": true,
+    "hardDriveAlternateCount": 106,
+    "mamPageLoaded": true,
+    "milestoneNamesFound": 48
+  },
+  "missing": [
+    {
+      "id": "ficsmas",
+      "status": "pending",
+      "detail": "当前公开 1.2 数据包未收录 FICSMAS 季节配方。图鉴保留季节分类，但不编造条目。"
+    },
+    {
+      "id": "game-docs",
+      "status": "optional",
+      "detail": "本机未安装游戏，未使用 Docs/zh-Hans.json。若以后提供 Docs，可再提高核对等级。"
+    },
+    {
+      "id": "satisfactorytools-version",
+      "status": "reference-only",
+      "detail": "SatisfactoryTools 开源 data.json 仅作解析参考，不作为 1.2.5 的最终依据。"
+    }
+  ],
+  "pendingItems": [],
+  "pendingRecipes": [
+    {
+      "id": "Recipe_Fireworks_02_C",
+      "nameZh": "绚烂烟花",
+      "verify": "pending",
+      "notes": [
+        "尚未用 Factoriolab 或旧站配方交叉核对。"
+      ]
+    },
+    {
+      "id": "Recipe_Fireworks_03_C",
+      "nameZh": "闪亮烟花",
+      "verify": "pending",
+      "notes": [
+        "尚未用 Factoriolab 或旧站配方交叉核对。"
+      ]
+    },
+    {
+      "id": "Recipe_Fireworks_01_C",
+      "nameZh": "甜蜜烟花",
+      "verify": "pending",
+      "notes": [
+        "尚未用 Factoriolab 或旧站配方交叉核对。"
+      ]
+    }
+  ],
+  "conflictRecipes": [],
+  "legacyOnlyItems": [
+    "SAM Ore"
+  ],
+  "notes": [
+    "配方条数以当前公开 1.2 数据核实结果为准，不受旧站 152/291 限制。",
+    "中文显示优先使用游戏简体名称；旧站译名和常用叫法保留为搜索别名。",
+    "圣诞活动配方默认不参与自动选路；当前数据包尚未收录这些配方。"
+  ]
+}
