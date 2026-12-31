@@ -58,6 +58,14 @@
     return itemsById[id]?.nameZh || unlockIndex[id]?.nameZh || id;
   }
 
+  function iconItem(id, size) {
+    return window.SatisIcons?.item(itemsById[id] || { id, nameZh: itemName(id), form: "solid", category: "part" }, size || 22) || "";
+  }
+
+  function iconBuilding(id, size) {
+    return window.SatisIcons?.building(buildingsById[id] || { id, kind: "production" }, size || 22) || "";
+  }
+
   function unlockName(id) {
     return unlockIndex[id]?.nameZh || recipesById[id]?.nameZh || buildingsById[id]?.nameZh || itemsById[id]?.nameZh || id;
   }
@@ -145,6 +153,23 @@
     return entry.cost.map((row) => `${row.amount} ${itemName(row.item)}`).join(" · ");
   }
 
+  function costHtml(entry) {
+    if (!(entry.cost || []).length) return "<span class='muted'>无交付物</span>";
+    return `<div class="cost-line">${entry.cost.map((row) => `
+      <button class="cost-pill linkish" data-open-item="${row.item}">${iconItem(row.item, 20)}<span>${row.amount} ${escapeHtml(itemName(row.item))}</span></button>
+    `).join("")}</div>`;
+  }
+
+  function parentLinks(entry) {
+    const ids = parentsOf(entry);
+    if (!ids.length) return "<span class='muted'>无额外前置</span>";
+    return `<div class="prereq-links">${ids.map((id) => {
+      const name = schematicsById[id]?.nameZh || id;
+      const on = ui.unlocks[id];
+      return `<button type="button" data-select-unlock="${id}" class="${on ? "chip ok" : "chip warn"}">${escapeHtml(name)}</button>`;
+    }).join("")}</div>`;
+  }
+
   function parentsOf(entry) {
     const ids = [...(entry.after || [])];
     const node = mamNodeById[entry.id];
@@ -225,8 +250,9 @@
           <strong>${escapeHtml(entry.nameZh)}</strong>
         </label>
         <p class="muted">${escapeHtml(entry.nameEn)}${entry.tier != null ? ` · 阶段 ${entry.tier}` : ""}</p>
-        <p class="unlock-cost">交付：${escapeHtml(costText(entry))}</p>
+        <div class="unlock-cost">交付：${costHtml(entry)}</div>
         <div class="chips">${effectChips(entry)}</div>
+        ${parentsOf(entry).length ? `<p class="muted">前置研究</p>${parentLinks(entry)}` : ""}
         ${missing.length ? `<p class="warn-text">前置未勾选：${missing.map((id) => escapeHtml(schematicsById[id]?.nameZh || id)).join("、")}</p>` : ""}
         ${entry.affectsProduction ? "" : `<p class="muted">不影响产线</p>`}
       </article>
@@ -380,10 +406,10 @@
                       <tr class="${ui.unlocks[entry.id] ? "is-on" : ""} ${ui.selectedId === entry.id ? "is-selected" : ""}" data-select-unlock="${entry.id}">
                         <td><input type="checkbox" data-unlock="${entry.id}" ${ui.unlocks[entry.id] ? "checked" : ""}></td>
                         <td><strong>${escapeHtml(entry.nameZh)}</strong><br><small class="muted">${escapeHtml(entry.nameEn)}</small></td>
-                        <td>${recipe ? escapeHtml(buildingsById[recipe.buildingId]?.nameZh || recipe.buildingId) : extra ? "非生产配方" : "待核实"}</td>
+                        <td>${recipe ? `${iconBuilding(recipe.buildingId, 20)} ${escapeHtml(buildingsById[recipe.buildingId]?.nameZh || recipe.buildingId)}` : extra ? "非生产配方" : "待核实"}</td>
                         <td>${recipe ? escapeHtml(recipeIo(recipe, "inputs")) : "—"}</td>
                         <td>${recipe ? escapeHtml(recipeIo(recipe, "outputs")) : escapeHtml(extra || "—")}</td>
-                        <td>${parents.length ? escapeHtml(parents.join("、")) : "无额外前置"}</td>
+                        <td>${parents.length ? (entry.after || []).map((id) => `<button type="button" class="linkish" data-select-unlock="${id}">${escapeHtml(schematicsById[id]?.nameZh || id)}</button>`).join("、") : "无额外前置"}</td>
                       </tr>
                     `;
                   }).join("")}
@@ -431,12 +457,14 @@
         <h2>${escapeHtml(entry.nameZh)}</h2>
         <p class="muted">${escapeHtml(entry.nameEn)}${entry.time != null ? ` · ${entry.type === "mam" ? "研究" : "完成后等待"} ${entry.time} 秒` : ""}</p>
         <h3>完成条件</h3>
-        <p>${escapeHtml(costText(entry))}</p>
+        ${costHtml(entry)}
+        <h3>研究树前置</h3>
+        ${parentLinks(entry)}
         <h3>解锁效果</h3>
         <ul class="effect-list">
           ${effectLines(entry).map((line) => `
             <li>
-              ${line.kind === "recipe" ? `<button class="linkish" data-open-recipe="${line.id}">${escapeHtml(line.title)}</button>` : `<strong>${escapeHtml(line.title)}</strong>`}
+              ${line.kind === "recipe" ? `<button class="linkish" data-open-recipe="${line.id}">${iconBuilding(recipesById[line.id]?.buildingId, 20)}${escapeHtml(line.title)}</button>` : line.kind === "give" ? `<span class="mat">${iconItem(line.id, 20)}<strong>${escapeHtml(line.title)}</strong></span>` : `<strong>${escapeHtml(line.title)}</strong>`}
               <div class="muted">${escapeHtml(line.detail)}</div>
             </li>
           `).join("")}
@@ -454,6 +482,12 @@
     ui.unlocks = loadUnlocks();
     const scroll = window.scrollY;
     view.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1>科技解锁</h1>
+          <p class="muted">按游戏里的枢纽、里程碑、研究树、硬盘和商店记录进度。勾选结果保存在本机。</p>
+        </div>
+      </div>
       <section class="card">
         <h2>我的存档进度</h2>
         <div class="chips">${summaryChips()}</div>
