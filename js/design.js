@@ -60,7 +60,7 @@
     return state.targets.map((row, index) => `
       <div class="supply-card">
         <header>
-          <div class="mat">${icon(row.itemId, 32)}<select data-kind="targets" data-index="${index}" data-field="itemId">${itemOptions(row.itemId)}</select></div>
+          <div class="mat">${icon(row.itemId, 40)}<select data-kind="targets" data-index="${index}" data-field="itemId">${itemOptions(row.itemId)}</select></div>
           <button data-remove="targets" data-index="${index}">删除</button>
         </header>
         <div class="avail">
@@ -81,7 +81,7 @@
       return `
         <div class="supply-card">
           <header>
-            <div class="mat">${icon(row.itemId, 32)}<select data-kind="supplies" data-index="${index}" data-field="itemId">${itemOptions(row.itemId)}</select></div>
+            <div class="mat">${icon(row.itemId, 40)}<select data-kind="supplies" data-index="${index}" data-field="itemId">${itemOptions(row.itemId)}</select></div>
             <button data-remove="supplies" data-index="${index}">删除</button>
           </header>
           <div class="avail">
@@ -136,6 +136,23 @@
         </tbody>
       </table>
       <h2>物料收支</h2>
+      <div class="balance-grid">
+        ${(result.materials || []).map((row) => {
+          const available = (row.supply || 0) + (row.produced || 0);
+          const used = (row.consumed || 0) + (row.target || 0);
+          const pct = available > 0 ? Math.min(100, (used / available) * 100) : 0;
+          return `<article class="supply-card balance-card">
+            <header>
+              <div class="mat">${icon(row.itemId, 36)}<strong>${row.nameZh}</strong></div>
+              <span class="num ${row.missing > 1e-8 ? "gap" : "ok"}">${row.missing > 1e-8 ? `缺 ${fmt(row.missing)}` : "平衡"}</span>
+            </header>
+            <div class="avail"><span>可用</span><span class="num">${fmt(available)} /分</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(used > 0 ? 4 : 0, pct)}%"></div></div>
+            <div class="foot"><span>需求 ${fmt(used)}</span><span>剩余 ${fmt(row.leftover)}</span></div>
+            <p class="muted">外供 ${fmt(row.supply)} · 自产 ${fmt(row.produced)} · 内部消耗 ${fmt(row.consumed)} · 目标 ${fmt(row.target)}</p>
+          </article>`;
+        }).join("")}
+      </div>
       <table>
         <thead><tr><th>物料</th><th>外供</th><th>自产</th><th>内部消耗</th><th>目标</th><th>剩余</th><th>缺口</th></tr></thead>
         <tbody>

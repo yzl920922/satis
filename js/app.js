@@ -401,7 +401,7 @@
     `;
   }
 
-  const GROUP_ORDER = ["基础资源", "基础制造", "铜材与动力", "钢材", "石油化工", "铝材", "电子元件", "核能", "流体", "弹药", "装备", "消耗品", "节日", "其他"];
+  const GROUP_ORDER = ["基础资源", "基础制造", "钢铁与动力", "石油化工", "铝材", "电子元件", "核能", "流体", "弹药", "装备", "消耗品", "节日", "其他"];
 
   function libraryGroup(item) {
     const name = `${item.nameZh} ${item.nameEn} ${item.id}`;
@@ -410,13 +410,12 @@
     if (item.category === "ammo") return "弹药";
     if (item.category === "equipment") return "装备";
     if (item.category === "consumable") return "消耗品";
-    if (/Copper|铜/.test(name)) return "铜材与动力";
-    if (/Steel|钢/.test(name)) return "钢材";
-    if (/Plastic|Rubber|Circuit|塑料|橡胶|燃油|燃料|石油|Heavy Oil|Polymer/.test(name) && !/铜/.test(name)) return "石油化工";
-    if (/Alumin|铝/.test(name)) return "铝材";
-    if (/Computer|Processor|Oscillator|计算机|处理器|振荡器|超级计算机/.test(name)) return "电子元件";
-    if (/Nuclear|Uranium|Plutonium|Ficsonium|铀|钚|核|镄/.test(name)) return "核能";
     if (/Xmas|Ficsmas|Candy|Gift|Snow|圣诞|礼物|雪/.test(name)) return "节日";
+    if (/Nuclear|Uranium|Plutonium|Ficsonium|铀|钚|核|镄/.test(name)) return "核能";
+    if (/Alumin|铝/.test(name)) return "铝材";
+    if (/Computer|Processor|Oscillator|Circuit|计算机|处理器|振荡器|电路|超级计算机|石英|晶体/.test(name)) return "电子元件";
+    if (/Plastic|Rubber|塑料|橡胶|燃油|燃料|石油|Heavy Oil|Polymer|树脂|焦/.test(name)) return "石油化工";
+    if (/Steel|Copper|Motor|Stator|Rotor|钢|铜|马达|定子|转子|电线|电缆|混凝土|梁|钢管|线缆/.test(name)) return "钢铁与动力";
     if (item.category === "part") return "基础制造";
     return "其他";
   }
@@ -428,7 +427,7 @@
       if (itemCount) itemCount.textContent = `${hits.length} 条结果`;
       itemList.innerHTML = hits.map((hit) => `
         <button data-hit-type="${hit.type}" data-hit-id="${hit.id}">
-          ${hit.type === "item" ? iconItem(hit.id, 28) : hit.type === "building" ? iconBuilding(hit.id, 28) : "<span class='ico' style='width:28px;height:28px'></span>"}
+          ${hit.type === "item" ? iconItem(hit.id, 32) : hit.type === "building" ? iconBuilding(hit.id, 32) : "<span class='ico' style='width:32px;height:32px'></span>"}
           <span>${hit.title}<small>${hit.sub}</small></span>
         </button>
       `).join("") || "<p class='empty' style='padding:12px'>没有匹配结果。</p>";
@@ -445,7 +444,7 @@
       <div class="group-label">${group}</div>
       ${groups[group].map((item) => `
         <button data-open-item="${item.id}" class="${item.id === state.selectedId ? "active" : ""}">
-          ${iconItem(item.id, 28)}
+          ${iconItem(item.id, 32)}
           <span>${item.nameZh}</span>
         </button>
       `).join("")}

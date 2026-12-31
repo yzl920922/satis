@@ -156,16 +156,21 @@ main { padding: 22px 28px 36px; }
 }
 .item-list { overflow: auto; padding-bottom: 8px; }
 .group-label {
-  padding: 12px 16px 4px;
-  color: var(--muted);
+  margin: 8px 10px 2px;
+  padding: 8px 8px 6px;
+  color: #5b6b7a;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--line);
+  background: #f7f9fb;
+  border-radius: 6px 6px 0 0;
 }
 .item-list button {
   width: calc(100% - 16px);
   margin: 0 8px;
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 32px 1fr;
   gap: 10px;
   align-items: center;
   text-align: left;
@@ -415,11 +420,13 @@ tbody tr:hover { background: #f8fafc; }
   margin-bottom: 10px;
 }
 .target-head h2, .supply-head h2 { margin: 0; }
-.board-grid {
+.board-grid, .balance-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
+.balance-card .muted { margin: 8px 0 0; font-size: 12px; }
+.balance-card header strong { font-size: 14px; }
 .supply-card .avail {
   display: flex;
   justify-content: space-between;
@@ -603,7 +610,7 @@ tbody tr:hover { background: #f8fafc; }
 }
 
 @media (max-width: 1100px) {
-  .topbar, #view-codex.active, #view-design.active, .grid-2, .unlock-layout, .kpi-grid, .stat-grid, .meta-row, .board-grid {
+  .topbar, #view-codex.active, #view-design.active, .grid-2, .unlock-layout, .kpi-grid, .stat-grid, .meta-row, .board-grid, .balance-grid {
     grid-template-columns: 1fr;
   }
   .tabs { height: auto; flex-wrap: wrap; }
