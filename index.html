@@ -3,36 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>幸福工厂 · 配方图鉴</title>
+  <title>幸福工厂 · 产线规划器</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <strong>幸福工厂</strong>
-      <span>配方图鉴</span>
+  <header class="app-header">
+    <div class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 22 L11 10 L16 16 L21 8 L27 22 Z" fill="#f08a24"/>
+          <rect x="6" y="22" width="20" height="4" rx="1" fill="#f4f6f8"/>
+        </svg>
+        <div>
+          <strong>幸福工厂</strong>
+          <span>产线计算器</span>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="design" class="active">设计产线</button>
+        <button data-tab="codex">配方图鉴</button>
+        <button data-tab="unlocks">科技解锁</button>
+        <button data-tab="buildings">设备及物流</button>
+        <button data-tab="coverage">数据说明</button>
+        <button data-tab="logistics" hidden>物流速度</button>
+      </nav>
+      <label class="search-wrap">
+        <span class="sr-only">搜索</span>
+        <input id="search" type="search" placeholder="查物料、配方或设备" autocomplete="off">
+      </label>
+      <div id="meta-line" class="meta-line"></div>
     </div>
-    <label class="search-wrap">
-      <span class="sr-only">搜索</span>
-      <input id="search" type="search" placeholder="查物料、配方或设备，例如：螺丝、铸造螺丝、2级传送带、钦金" autocomplete="off">
-    </label>
-    <div id="meta-line" class="meta-line"></div>
   </header>
-
-  <nav class="tabs" id="tabs">
-    <button data-tab="design" class="active">设计产线</button>
-    <button data-tab="codex">图鉴</button>
-    <button data-tab="buildings">设备速度</button>
-    <button data-tab="logistics">物流速度</button>
-    <button data-tab="unlocks">科技解锁</button>
-    <button data-tab="coverage">数据说明</button>
-  </nav>
 
   <main>
     <section id="view-design" class="view active"></section>
     <section id="view-codex" class="view">
       <aside class="list-pane">
-        <div class="filters" id="item-filters"></div>
+        <div class="pane-head">
+          <div class="pane-title">
+            <h2>物料库</h2>
+            <span id="item-count" class="muted"></span>
+          </div>
+        </div>
+        <label class="codex-search">
+          <span class="sr-only">图鉴搜索</span>
+          <input id="codex-search" type="search" placeholder="搜索物料或配方" autocomplete="off">
+        </label>
+        <div class="filters" id="item-filters">
+          <label class="filter-select">
+            <span class="sr-only">分类</span>
+            <select id="item-filter-select" aria-label="分类">
+              <option value="all">全部分类</option>
+              <option value="raw">资源</option>
+              <option value="part">固体零件</option>
+              <option value="fluid">流体</option>
+              <option value="ammo">弹药</option>
+              <option value="equipment">装备</option>
+              <option value="consumable">消耗品</option>
+            </select>
+          </label>
+        </div>
         <div id="item-list" class="item-list"></div>
       </aside>
       <article id="detail" class="detail-pane">
@@ -40,13 +71,20 @@
       </article>
     </section>
 
-    <section id="view-buildings" class="view"></section>
-    <section id="view-logistics" class="view"></section>
+    <section id="view-equipment" class="view">
+      <div class="equip-switch" id="equip-switch">
+        <button type="button" data-tab="buildings" class="active">生产设备</button>
+        <button type="button" data-tab="logistics">物流与采集</button>
+      </div>
+      <div id="view-buildings" class="view"></div>
+      <div id="view-logistics" class="view"></div>
+    </section>
     <section id="view-unlocks" class="view"></section>
     <section id="view-coverage" class="view"></section>
   </main>
 
   <script src="data/game-data.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/solver.js"></script>
   <script src="js/design.js"></script>
   <script src="js/unlocks.js"></script>
